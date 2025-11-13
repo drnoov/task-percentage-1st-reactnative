@@ -3,13 +3,31 @@ import { Tabs } from 'expo-router';
 
 const TabsLayout = () => {
   return (
-    <Tabs screenOptions={{}}>
+    <Tabs screenOptions={{
+        tabBarActiveTintColor:"blue",
+        tabBarInactiveTintColor:"gray",
+        tabBarStyle: {
+            backgroundColor: "#1e293b",
+            borderTopWidth: 1,
+            borderTopColor: "yellow",
+            height: 70,
+            paddingBottom: 30, 
+            paddingTop:10
+        },
+        tabBarLabelStyle: {
+            fontSize: 12,
+            fontWeight: "600",
+            
+        },
+        headerShown: false
+        
+    }}>
         <Tabs.Screen 
             name='index'
             options={{
                 title:"Todos",
                 tabBarIcon: ({color, size}) => (
-                    <Ionicons name='flash-outline' size={size}/>
+                    <Ionicons name='flash-outline' size={size} color={color}/>
                 )
             }}
         />
@@ -18,7 +36,7 @@ const TabsLayout = () => {
             options={{
                 title:"Settings",
                 tabBarIcon: ({color, size}) => (
-                    <Ionicons name='settings' size={size}/>
+                    <Ionicons name='settings' size={size} color={color}/>
                 )
             }}
         />
